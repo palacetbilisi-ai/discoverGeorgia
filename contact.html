@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>კონტაქტი | Discover Georgia</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  
+<header class="main-header">
+    <a href="index.html" class="main-logo">
+        DISCOVER<span>GEORGIA</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">მთავარი</a>
+        <a href="destinations.html">ადგილები</a>
+        <a href="culture.html">კულტურა</a>
+        <a href="explore.html">აღმოაჩინე</a>
+        <a href="hidden-gems.html">Hidden Gems</a>
+        <a href="planner.html">დაგეგმე</a>
+        <a href="quiz.html">ქვიზი</a>
+        <a href="favorites.html">რჩეულები</a>
+        <a href="about.html">ჩვენს შესახებ</a>
+        <a href="contact.html">კონტაქტი</a>
+    </nav>
+
+<div class="language-switch">
+    <button class="language-button" data-language="ka">
+        KA
+    </button>
+
+    <button class="language-button" data-language="en">
+        EN
+    </button>
+</div>
+
+</header>
+
+    <main>
+        <section class="contact-hero">
+            <span class="contact-label">GET IN TOUCH</span>
+            <h1>დაგვიკავშირდი</h1>
+            <p>
+                გაქვს შეკითხვა ან იდეა? მოგვწერე.
+                სიამოვნებით დაგეხმარებით საქართველოს აღმოჩენაში!
+            </p>
+        </section>
+
+        <section class="contact-section">
+
+            <div class="contact-info">
+                <span class="contact-label">CONTACT INFORMATION</span>
+                <h2>მოხარული ვართ შენი მოსმენით!</h2>
+
+                <p>
+                    თუ გსურს მეტი გაიგო საქართველოს შესახებ,
+                    ან გაქვს რჩევა ჩვენი ვებგვერდისთვის,
+                    შეავსე საკონტაქტო ფორმა.
+                </p>
+
+                <div class="contact-detail">
+                    <span>📍</span>
+                    <div>
+                        <h3>მისამართი</h3>
+                        <p>თბილისი, საქართველო</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span>🌍</span>
+                    <div>
+                        <h3>ჩვენი მიზანი</h3>
+                        <p>საქართველოს წარმოჩენა მსოფლიოსთვის</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span>✉️</span>
+                    <div>
+                        <h3>ელფოსტა</h3>
+                        <p>info@discovergeorgia.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-box">
+                <h2>მოგვწერე შეტყობინება</h2>
+
+                <form id="contactForm">
+                    <label for="contactName">სახელი</label>
+                    <input
+                        type="text"
+                        id="contactName"
+                        placeholder="შეიყვანე შენი სახელი"
+                        required
+                    >
+
+                    <label for="contactEmail">ელფოსტა</label>
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        placeholder="example@email.com"
+                        required
+                    >
+
+                    <label for="contactSubject">თემა</label>
+                    <input
+                        type="text"
+                        id="contactSubject"
+                        placeholder="შეტყობინების თემა"
+                        required
+                    >
+
+                    <label for="contactMessage">შეტყობინება</label>
+                    <textarea
+                        id="contactMessage"
+                        rows="5"
+                        placeholder="დაწერე შენი შეტყობინება..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="contact-submit">
+                        გაგზავნა →
+                    </button>
+
+                    <p id="contactSuccess" class="contact-success"></p>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="contact-footer">
+        <h3>DISCOVER<span>GEORGIA</span></h3>
+        <p>აღმოაჩინე საქართველო, აღმოაჩინე ახალი თავგადასავალი.</p>
+        <p>© 2026 Discover Georgia</p>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("contactName").value;
+
+            document.getElementById("contactSuccess").textContent =
+                "მადლობა, " + name + "! ფორმა წარმატებით შეივსო.";
+
+            contactForm.reset();
+        });
+    </script>
+<script src="js/language.js"></script>
+</body>
+</html>

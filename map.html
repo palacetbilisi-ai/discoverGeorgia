@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore the Map | Discover Georgia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Leaflet Map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+</head>
+
+<body>
+
+
+<header class="main-header">
+    <a href="index.html" class="main-logo">
+        DISCOVER<span>GEORGIA</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">მთავარი</a>
+        <a href="destinations.html">ადგილები</a>
+        <a href="culture.html">კულტურა</a>
+        <a href="explore.html">აღმოაჩინე</a>
+        <a href="hidden-gems.html">Hidden Gems</a>
+        <a href="planner.html">დაგეგმე</a>
+        <a href="quiz.html">ქვიზი</a>
+        <a href="favorites.html">რჩეულები</a>
+        <a href="about.html">ჩვენს შესახებ</a>
+        <a href="contact.html">კონტაქტი</a>
+    </nav>
+
+    <div class="language-switch">
+        <button class="language-button" data-language="ka">
+            KA
+        </button>
+
+        <button class="language-button" data-language="en">
+            EN
+        </button>
+    </div>
+
+</header>
+
+
+
+<!-- HERO -->
+
+<section class="map-hero">
+    <div class="container">
+        <span class="eyebrow">✦ EXPLORE GEORGIA</span>
+
+        <h1>
+            აღმოაჩინე საქართველო<br>
+            <span>რუკის საშუალებით.</span>
+        </h1>
+
+        <p>
+            აირჩიე ადგილი, დააჭირე რუკაზე და აღმოაჩინე
+            საქართველოს გამორჩეული მიმართულებები.
+        </p>
+    </div>
+</section>
+
+
+<!-- MAP SECTION -->
+
+<section class="georgia-map-section">
+
+    <div class="container">
+
+        <div class="map-heading">
+            <div>
+                <span class="eyebrow">INTERACTIVE EXPERIENCE</span>
+                <h2>Explore the <span>Map.</span></h2>
+                <p>აირჩიე სასურველი მიმართულება და გაეცანი მის ისტორიას.</p>
+            </div>
+
+            <div class="map-counter">
+                <strong id="placeCount">06</strong>
+                <span>DESTINATIONS</span>
+            </div>
+        </div>
+
+
+        <div class="map-layout">
+
+            <!-- SIDEBAR -->
+
+            <aside class="map-sidebar">
+
+                <h3>აღმოაჩინე ადგილები</h3>
+
+                <div class="map-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="mapSearch"
+                        placeholder="მოძებნე ადგილი..."
+                    >
+                </div>
+
+                <div class="map-filters">
+                    <button class="map-filter active" data-filter="all">ყველა</button>
+                    <button class="map-filter" data-filter="mountain">მთები</button>
+                    <button class="map-filter" data-filter="city">ქალაქები</button>
+                    <button class="map-filter" data-filter="nature">ბუნება</button>
+                </div>
+
+                <div class="map-place-list" id="mapPlaceList"></div>
+
+            </aside>
+
+
+            <!-- MAP -->
+
+            <div class="map-container">
+
+                <div id="georgiaMap"></div>
+
+                <div class="map-overlay-label">
+                    <span>✦</span> GEORGIA
+                </div>
+
+                <button id="resetMap" class="map-reset">
+                    ⌖ მთელი საქართველო
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SELECTED PLACE -->
+
+        <div class="map-selected" id="mapSelected">
+
+            <div class="selected-placeholder">
+                <span>✦</span>
+                <h3>აირჩიე შენი შემდეგი თავგადასავალი</h3>
+                <p>რუკაზე მონიშნე რომელიმე ადგილი დამატებითი ინფორმაციის სანახავად.</p>
+            </div>
+
+            <div class="selected-details" id="selectedDetails" hidden>
+
+                <div class="selected-info">
+                    <span class="eyebrow">DISCOVER THIS PLACE</span>
+                    <h2 id="selectedName"></h2>
+                    <p id="selectedDescription"></p>
+
+                    <div class="selected-meta">
+                        <span id="selectedCategory"></span>
+                        <span id="selectedRegion"></span>
+                    </div>
+
+                    <a href="planner.html" class="btn btn-gold">
+                        დაგეგმე მოგზაურობა ↗
+                    </a>
+                </div>
+
+                <div class="selected-coordinate">
+                    <span>LOCATION</span>
+                    <strong id="selectedCoordinates"></strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="planner-banner">
+    <div class="container planner-banner-content">
+        <span class="eyebrow">YOUR NEXT ADVENTURE</span>
+        <h2>საქართველო გელოდება.</h2>
+        <p>შექმენი შენი პერსონალური მოგზაურობის გეგმა.</p>
+
+        <a href="planner.html" class="btn btn-gold">
+            დაგეგმე მოგზაურობა ↗
+        </a>
+    </div>
+</section>
+
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div>
+            <a href="index.html" class="logo">
+                <span class="logo-star">✦</span>
+                DISCOVER<span>GEORGIA</span>
+            </a>
+            <p>აღმოაჩინე საქართველო. შეიგრძენი მისი სილამაზე.</p>
+        </div>
+    </div>
+
+    <div class="container footer-bottom">
+        © 2026 Discover Georgia. All rights reserved.
+    </div>
+</footer>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<script src="js/map.js"></script>
+<script src="js/language.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>საქართველოს რუკა | Discover Georgia</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Leaflet map library -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="main-logo">
+            DISCOVER<span>GEORGIA</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">მთავარი</a>
+            <a href="destinations.html">ადგილები</a>
+            <a href="culture.html">კულტურა</a>
+            <a href="explore.html">აღმოაჩინე</a>
+            <a href="map.html" class="active">რუკა</a>
+            <a href="planner.html">დაგეგმე</a>
+            <a href="about.html">ჩვენს შესახებ</a>
+            <a href="contact.html">კონტაქტი</a>
+        </nav>
+
+        <div class="language-switch">
+            <button class="language-button" data-language="ka">KA</button>
+            <button class="language-button" data-language="en">EN</button>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="map-hero">
+            <span class="section-label">EXPLORE GEORGIA</span>
+            <h1>აღმოაჩინე საქართველო რუკაზე</h1>
+            <p>
+                აირჩიე ადგილი რუკაზე და გაიცანი საქართველოს
+                ულამაზესი ქალაქები და რეგიონები.
+            </p>
+        </section>
+
+        <section class="map-section">
+
+            <div class="map-heading">
+                <h2>საქართველოს ტურისტული რუკა</h2>
+                <p>დააჭირე რუკაზე მონიშნულ წერტილს დამატებითი ინფორმაციისთვის.</p>
+            </div>
+
+            <div id="georgiaMap"></div>
+
+            <div class="map-note">
+                <span>📍</span>
+                <p>რუკაზე ნაჩვენებია საქართველოს სხვადასხვა ქალაქი და ტურისტული მიმართულება.</p>
+            </div>
+
+        </section>
+
+        <section class="map-places">
+            <h2>პოპულარული მიმართულებები</h2>
+
+            <div class="map-place-grid">
+
+                <a href="destinations.html" class="map-place-card">
+                    <span>🏙️</span>
+                    <h3>თბილისი</h3>
+                    <p>საქართველოს დედაქალაქი</p>
+                </a>
+
+                <a href="destinations.html" class="map-place-card">
+                    <span>🏔️</span>
+                    <h3>სვანეთი</h3>
+                    <p>მთები და უძველესი კოშკები</p>
+                </a>
+
+                <a href="destinations.html" class="map-place-card">
+                    <span>🌊</span>
+                    <h3>ბათუმი</h3>
+                    <p>შავი ზღვის სანაპირო</p>
+                </a>
+
+                <a href="destinations.html" class="map-place-card">
+                    <span>🍇</span>
+                    <h3>კახეთი</h3>
+                    <p>ღვინისა და ვენახების მხარე</p>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="contact-footer">
+        <h3>DISCOVER<span>GEORGIA</span></h3>
+        <p>აღმოაჩინე საქართველო, აღმოაჩინე ახალი თავგადასავალი.</p>
+        <p>© 2026 Discover Georgia</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="js/language.js"></script>
+
+    <script src="js/map.js"></script>
+
+</body>
+</html>

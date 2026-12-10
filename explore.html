@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="აღმოაჩინე თავგადასავლები საქართველოში — Discover Georgia.">
+
+    <title>Explore | Discover Georgia</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="js/explore.js" defer></script>
+</head>
+
+<body class="explore-page">
+
+
+<header class="main-header">
+    <a href="index.html" class="main-logo">
+        DISCOVER<span>GEORGIA</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">მთავარი</a>
+        <a href="destinations.html">ადგილები</a>
+        <a href="culture.html">კულტურა</a>
+        <a href="explore.html">აღმოაჩინე</a>
+        <a href="hidden-gems.html">Hidden Gems</a>
+        <a href="planner.html">დაგეგმე</a>
+        <a href="quiz.html">ქვიზი</a>
+        <a href="favorites.html">რჩეულები</a>
+        <a href="about.html">ჩვენს შესახებ</a>
+        <a href="contact.html">კონტაქტი</a>
+    </nav>
+
+<div class="language-switch">
+    <button class="language-button" data-language="ka">
+        KA
+    </button>
+
+    <button class="language-button" data-language="en">
+        EN
+    </button>
+</div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="explore-hero">
+        <div class="explore-overlay"></div>
+
+        <div class="container explore-hero-content">
+
+            <span class="section-label" data-text="eyebrow">
+                ✦ ADVENTURE STARTS HERE
+            </span>
+
+            <h1 data-text="heroTitle">
+                იგრძენი თავისუფლება.<br>
+                <span>აღმოაჩინე საქართველო.</span>
+            </h1>
+
+            <p data-text="heroText">
+                მთები, მდინარეები, თავგადასავლები და დაუვიწყარი გამოცდილებები.
+                შენი შემდეგი აღმოჩენა აქ იწყება.
+            </p>
+
+            <a href="#activities" class="btn btn-gold" data-text="heroButton">
+                თავგადასავლების ნახვა ↓
+            </a>
+
+        </div>
+    </section>
+
+    <!-- INTRO STATS -->
+    <section class="explore-intro">
+        <div class="container explore-stats">
+
+            <div class="explore-stat">
+                <strong>05</strong>
+                <span data-text="stat1">აქტივობის კატეგორია</span>
+            </div>
+
+            <div class="explore-stat">
+                <strong>12+</strong>
+                <span data-text="stat2">თავგადასავალი</span>
+            </div>
+
+            <div class="explore-stat">
+                <strong>100%</strong>
+                <span data-text="stat3">აღმოჩენის შესაძლებლობა</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section class="explore-activities section-padding" id="activities">
+
+        <div class="container">
+
+            <div class="explore-heading">
+                <span class="section-label" data-text="sectionLabel">
+                    FIND YOUR ADVENTURE
+                </span>
+
+                <h2 data-text="sectionTitle">
+                    აირჩიე შენი <span>თავგადასავალი.</span>
+                </h2>
+
+                <p data-text="sectionDescription">
+                    მოძებნე აქტივობა შენი ინტერესების მიხედვით.
+                </p>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="explore-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="activitySearch"
+                    placeholder="მოძებნე აქტივობა ან ადგილი..."
+                    aria-label="Search activities"
+                >
+                <button id="clearSearch" type="button" aria-label="Clear search">✕</button>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="explore-filters" id="exploreFilters">
+
+                <button class="explore-filter active" data-filter="all">
+                    <span>✦</span>
+                    <span data-text="filterAll">ყველა</span>
+                </button>
+
+                <button class="explore-filter" data-filter="hiking">
+                    <span>🏔</span>
+                    <span data-text="filterHiking">ლაშქრობა</span>
+                </button>
+
+                <button class="explore-filter" data-filter="water">
+                    <span>🌊</span>
+                    <span data-text="filterWater">წყლის აქტივობები</span>
+                </button>
+
+                <button class="explore-filter" data-filter="extreme">
+                    <span>🪂</span>
+                    <span data-text="filterExtreme">ექსტრიმი</span>
+                </button>
+
+                <button class="explore-filter" data-filter="winter">
+                    <span>❄</span>
+                    <span data-text="filterWinter">ზამთარი</span>
+                </button>
+
+                <button class="explore-filter" data-filter="nature">
+                    <span>🐎</span>
+                    <span data-text="filterNature">ბუნება</span>
+                </button>
+
+            </div>
+
+            <!-- RESULTS -->
+            <div class="explore-results">
+                <span id="resultsCount">12 თავგადასავალი</span>
+                <span data-text="resultsLabel">აღმოაჩინე შენი შემდეგი გამოცდილება</span>
+            </div>
+
+            <!-- ACTIVITY CARDS -->
+            <div class="explore-grid" id="exploreGrid"></div>
+
+            <!-- NO RESULTS -->
+            <div class="explore-empty" id="exploreEmpty" hidden>
+                <span>⌕</span>
+                <h3 data-text="emptyTitle">ვერაფერი მოიძებნა</h3>
+                <p data-text="emptyText">სცადე სხვა საძიებო სიტყვა ან კატეგორია.</p>
+                <button class="btn btn-gold" id="resetExplore" data-text="resetButton">
+                    ფილტრების გასუფთავება
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURE -->
+    <section class="explore-feature">
+        <div class="container explore-feature-grid">
+
+            <div class="explore-feature-image">
+                <img
+                    src="imeges/kutaisi.jpg"
+                    alt="Caucasus mountains"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="explore-feature-content">
+
+                <span class="section-label" data-text="featureLabel">
+                    BEYOND THE ORDINARY
+                </span>
+
+                <h2 data-text="featureTitle">
+                    საქართველო შენი შემდეგი დიდი თავგადასავალია.
+                </h2>
+
+                <p data-text="featureText">
+                    აღმოაჩინე კავკასიონის მთები, ულამაზესი ხეობები,
+                    მდინარეები და ბუნებრივი საოცრებები.
+                </p>
+
+                <a href="destinations.html" class="btn btn-gold" data-text="featureButton">
+                    ადგილების აღმოჩენა ↗
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section class="explore-safety section-padding">
+        <div class="container safety-content">
+
+            <span class="section-label" data-text="safetyLabel">
+                ADVENTURE RESPONSIBLY
+            </span>
+
+            <h2 data-text="safetyTitle">
+                თავგადასავალი იწყება <span>უსაფრთხოებით.</span>
+            </h2>
+
+            <p data-text="safetyText">
+                აქტივობის დაწყებამდე შეამოწმე ამინდი, შეარჩიე შესაბამისი აღჭურვილობა
+                და საჭიროების შემთხვევაში მიმართე პროფესიონალ ინსტრუქტორს.
+            </p>
+
+            <div class="safety-points">
+
+                <div>
+                    <span>✓</span>
+                    <p data-text="safety1">შეამოწმე ამინდის პირობები</p>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <p data-text="safety2">გამოიყენე შესაბამისი აღჭურვილობა</p>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <p data-text="safety3">დაიცავი ბუნება და გარემო</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="destination-banner">
+        <div class="container">
+            <span class="section-label" data-text="bannerLabel">YOUR NEXT JOURNEY</span>
+
+            <h2 data-text="bannerTitle">შენი თავგადასავალი გელოდება.</h2>
+
+            <p data-text="bannerText">
+                დაგეგმე შენი შემდეგი მოგზაურობა საქართველოში.
+            </p>
+
+            <a href="planner.html" class="btn btn-gold" data-text="bannerButton">
+                დაგეგმე მოგზაურობა ↗
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<!-- ACTIVITY MODAL -->
+<div class="explore-modal" id="activityModal" aria-hidden="true">
+
+    <div class="explore-modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="explore-modal-content" role="dialog" aria-modal="true">
+
+        <button class="explore-modal-close" id="modalClose" aria-label="Close">✕</button>
+
+        <img id="modalImage" src="" alt="">
+
+        <div class="explore-modal-info">
+            <span class="section-label" id="modalCategory"></span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+
+            <div class="modal-location">
+                <span>📍</span>
+                <strong id="modalLocation"></strong>
+            </div>
+
+            <div class="modal-level">
+                <span id="modalLevel"></span>
+            </div>
+
+            <p class="modal-safety" id="modalSafety"></p>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container footer-content">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">✦</span>
+            DISCOVER<span>GEORGIA</span>
+        </a>
+
+        <p data-text="footerText">
+            აღმოაჩინე საქართველო. შეიგრძენი მისი სილამაზე.
+        </p>
+
+        <div class="footer-bottom">
+            <span>© 2026 Discover Georgia</span>
+            <span>Made with love 🇬🇪</span>
+        </div>
+
+    </div>
+</footer>
+<script src="js/language.js"></script>
+</body>
+</html>

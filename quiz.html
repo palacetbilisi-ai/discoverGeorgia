@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgia Quiz | Discover Georgia</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+<header class="main-header">
+    <a href="index.html" class="main-logo">
+        DISCOVER<span>GEORGIA</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">მთავარი</a>
+        <a href="destinations.html">ადგილები</a>
+        <a href="culture.html">კულტურა</a>
+        <a href="explore.html">აღმოაჩინე</a>
+        <a href="hidden-gems.html">Hidden Gems</a>
+        <a href="planner.html">დაგეგმე</a>
+        <a href="quiz.html">ქვიზი</a>
+        <a href="favorites.html">რჩეულები</a>
+        <a href="about.html">ჩვენს შესახებ</a>
+        <a href="contact.html">კონტაქტი</a>
+    </nav
+    
+    <div class="language-switch">
+        <button class="language-button" data-language="ka">
+            KA
+        </button>
+
+        <button class="language-button" data-language="en">
+            EN
+        </button>
+    </div>
+
+</header>
+
+
+<section class="quiz-hero">
+    <div>
+        <span class="gold-label">TEST YOUR KNOWLEDGE</span>
+        <h1>How Well Do You Know <span>Georgia?</span></h1>
+        <p>შეამოწმე შენი ცოდნა საქართველოს შესახებ და აღმოაჩინე ახალი საინტერესო ფაქტები.</p>
+        <a href="#quiz" class="gold-button">Start the Quiz ↓</a>
+    </div>
+</section>
+
+<main class="quiz-section" id="quiz">
+
+    <div class="quiz-container">
+
+        <div class="quiz-heading">
+            <span class="gold-label">GEORGIA CHALLENGE</span>
+            <h2>საქართველოს ქვიზი</h2>
+            <p>უპასუხე 5 შეკითხვას და გაიგე შენი შედეგი!</p>
+        </div>
+
+        <div class="quiz-progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="quiz-info">
+            <span id="questionNumber">Question 1 / 5</span>
+            <span id="score">Score: 0</span>
+        </div>
+
+        <div id="questionBox">
+            <h3 id="question">საქართველოს დედაქალაქი რომელია?</h3>
+            <div id="answers" class="answer-list"></div>
+        </div>
+
+        <div id="feedback"></div>
+
+        <button id="nextBtn" class="gold-button" disabled>
+            Next Question →
+        </button>
+
+        <div id="resultBox" class="result-box" style="display:none;">
+            <span class="gold-label">QUIZ COMPLETED</span>
+            <h2>შენი შედეგი</h2>
+            <p id="finalScore"></p>
+            <p id="resultMessage"></p>
+            <button onclick="restartQuiz()" class="gold-button">
+                Try Again ↻
+            </button>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 Discover Georgia — Discover the extraordinary.</p>
+</footer>
+
+<script src="js/quiz.js"></script>
+<script src="js/language.js"></script>
+</body>
+</html>
+<div class="quiz-image">
+    <img src="images/georgia.jpg" alt="საქართველოს ბუნება">
+</div>

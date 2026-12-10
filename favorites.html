@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="შენი საყვარელი ადგილები საქართველოში — Discover Georgia.">
+    <title>My Favorites | Discover Georgia</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="js/data.js" defer></script>
+    <script src="js/favorites.js" defer></script>
+</head>
+
+<body class="favorites-page">
+
+    <!-- NAVIGATION -->
+   
+<header class="main-header">
+    <a href="index.html" class="main-logo">
+        DISCOVER<span>GEORGIA</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">მთავარი</a>
+        <a href="destinations.html">ადგილები</a>
+        <a href="culture.html">კულტურა</a>
+        <a href="explore.html">აღმოაჩინე</a>
+        <a href="hidden-gems.html">Hidden Gems</a>
+        <a href="planner.html">დაგეგმე</a>
+        <a href="quiz.html">ქვიზი</a>
+        <a href="favorites.html">რჩეულები</a>
+        <a href="about.html">ჩვენს შესახებ</a>
+        <a href="contact.html">კონტაქტი</a>
+    </nav>
+
+<div class="language-switch">
+    <button class="language-button" data-language="ka">
+        KA
+    </button>
+
+    <button class="language-button" data-language="en">
+        EN
+    </button>
+</div>
+
+</header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="favorites-hero">
+            <div class="container">
+                <span class="section-label" data-text="eyebrow">
+                    ✦ YOUR PERSONAL COLLECTION
+                </span>
+
+                <h1 data-text="title">
+                    შენი საყვარელი <span>ადგილები.</span>
+                </h1>
+
+                <p data-text="subtitle">
+                    შეინახე ადგილები, რომლებიც მოგზაურობისას აუცილებლად უნდა აღმოაჩინო.
+                </p>
+
+                <div class="favorites-stat">
+                    <strong id="favoritesTotal">0</strong>
+                    <span data-text="savedPlaces">შენახული ადგილი</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAVORITES -->
+        <section class="favorites-section section-padding">
+            <div class="container">
+
+                <div class="favorites-heading">
+                    <div>
+                        <span class="section-label" data-text="collection">
+                            YOUR COLLECTION
+                        </span>
+                        <h2 data-text="heading">
+                            ჩემი <span>რჩეულები</span>
+                        </h2>
+                    </div>
+
+                    <a href="destinations.html" class="back-destinations" data-text="discover">
+                        + ახალი ადგილების აღმოჩენა
+                    </a>
+                </div>
+
+                <div class="destinations-list" id="favoritesGrid">
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div class="favorites-empty" id="favoritesEmpty" hidden>
+                    <div class="empty-heart">♡</div>
+
+                    <h2 data-text="emptyTitle">
+                        ჯერ არაფერი შეგინახავს
+                    </h2>
+
+                    <p data-text="emptyText">
+                        აღმოაჩინე საქართველოს ულამაზესი ადგილები და დაამატე ისინი რჩეულებში.
+                    </p>
+
+                    <a href="destinations.html" class="btn btn-gold" data-text="emptyButton">
+                        ადგილების აღმოჩენა ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DETAILS MODAL -->
+        <div class="destination-modal" id="favoriteModal" aria-hidden="true">
+            <div class="modal-backdrop" id="favoriteBackdrop"></div>
+
+            <div class="modal-content" role="dialog" aria-modal="true">
+                <button class="modal-close" id="favoriteModalClose" aria-label="Close">
+                    ✕
+                </button>
+
+                <img id="favoriteModalImage" src="" alt="">
+
+                <div class="modal-info">
+                    <span class="section-label" id="favoriteModalRegion"></span>
+
+                    <h2 id="favoriteModalTitle"></h2>
+
+                    <p id="favoriteModalDescription"></p>
+
+                    <button class="btn btn-gold" id="removeFromModal">
+                        ♥ რჩეულებიდან წაშლა
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <section class="destination-banner">
+            <div class="container">
+                <span class="section-label" data-text="bannerLabel">
+                    YOUR NEXT JOURNEY
+                </span>
+
+                <h2 data-text="bannerTitle">
+                    შენი თავგადასავალი აქ იწყება.
+                </h2>
+
+                <p data-text="bannerText">
+                    საქართველო სავსეა დაუვიწყარი ადგილებით.
+                </p>
+
+                <a href="planner.html" class="btn btn-gold" data-text="bannerButton">
+                    დაგეგმე მოგზაურობა ↗
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✦</span>
+                DISCOVER<span>GEORGIA</span>
+            </a>
+
+            <p data-text="footerText">
+                აღმოაჩინე საქართველო. შეიგრძენი მისი სილამაზე.
+            </p>
+
+            <div class="footer-bottom">
+                <span>© 2026 Discover Georgia</span>
+                <span>Made with love 🇬🇪</span>
+            </div>
+
+        </div>
+    </footer>
+<script src="js/language.js"></script>
+</body>
+</html>

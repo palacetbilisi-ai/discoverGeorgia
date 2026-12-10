@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="აღმოაჩინე საქართველოს ულამაზესი ტურისტული მიმართულებები.">
+    <title>Destinations | Discover Georgia</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="js/data.js" defer></script>
+    <script src="js/destinations.js" defer></script>
+</head>
+
+<body class="destinations-page">
+
+  
+<header class="main-header">
+    <a href="index.html" class="main-logo">
+        DISCOVER<span>GEORGIA</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">მთავარი</a>
+        <a href="destinations.html">ადგილები</a>
+        <a href="culture.html">კულტურა</a>
+        <a href="explore.html">აღმოაჩინე</a>
+        <a href="hidden-gems.html">Hidden Gems</a>
+        <a href="planner.html">დაგეგმე</a>
+        <a href="quiz.html">ქვიზი</a>
+        <a href="favorites.html">რჩეულები</a>
+        <a href="about.html">ჩვენს შესახებ</a>
+        <a href="contact.html">კონტაქტი</a>
+    </nav>
+
+<div class="language-switch">
+    <button class="language-button" data-language="ka">
+        KA
+    </button>
+
+    <button class="language-button" data-language="en">
+        EN
+    </button>
+</div>
+
+</header>
+
+
+    <main>
+
+        <!-- PAGE HERO -->
+        <section class="destination-hero">
+            <div class="destination-hero-overlay"></div>
+
+            <div class="container destination-hero-content">
+                <span class="section-label" data-text="eyebrow">
+                    ✦ EXPLORE GEORGIA
+                </span>
+
+                <h1 data-text="title">
+                    აღმოაჩინე შენი<br>
+                    <span>შემდეგი თავგადასავალი.</span>
+                </h1>
+
+                <p data-text="subtitle">
+                    მთებიდან ზღვის სანაპირომდე — საქართველო სავსეა
+                    ადგილებით, რომლებიც უნდა აღმოაჩინო.
+                </p>
+
+                <div class="destination-count">
+                    <strong id="totalCount">12</strong>
+                    <span data-text="placesFound">განსაკუთრებული მიმართულება</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESTINATION EXPLORER -->
+        <section class="explorer-section section-padding">
+            <div class="container">
+
+                <div class="explorer-heading">
+                    <div>
+                        <span class="section-label" data-text="collection">
+                            THE COLLECTION
+                        </span>
+                        <h2 data-text="exploreTitle">
+                            საქართველოს <span>აღმოჩენა</span>
+                        </h2>
+                    </div>
+
+                    <a href="favorites.html" class="favorites-shortcut">
+                        ♡ <span data-text="favorites">რჩეულები</span>
+                        <span id="favoriteCount">0</span>
+                    </a>
+                </div>
+
+                <!-- SEARCH -->
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="მოძებნე ქალაქი, რეგიონი ან ადგილი..."
+                        data-placeholder="searchPlaceholder"
+                    >
+                    <span class="search-hint" data-text="searchHint">SEARCH</span>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filter-row" id="filterButtons">
+                    <button class="filter-btn active" data-category="all" data-text="all">
+                        ყველა ადგილი
+                    </button>
+
+                    <button class="filter-btn" data-category="mountains" data-text="mountains">
+                        🏔️ მთები
+                    </button>
+
+                    <button class="filter-btn" data-category="nature" data-text="nature">
+                        🌿 ბუნება
+                    </button>
+
+                    <button class="filter-btn" data-category="cities" data-text="cities">
+                        🏛️ ქალაქები
+                    </button>
+
+                    <button class="filter-btn" data-category="history" data-text="history">
+                        🏰 ისტორია
+                    </button>
+
+                    <button class="filter-btn" data-category="coast" data-text="coast">
+                        🌊 ზღვა
+                    </button>
+                </div>
+
+                <!-- RESULTS -->
+                <div class="results-info">
+                    <span id="resultsText">ნაჩვენებია 12 მიმართულება</span>
+                    <span class="results-line"></span>
+                </div>
+
+                <div class="destinations-list" id="destinationGrid">
+                    <!-- JavaScript adds cards here -->
+                </div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <span>⌕</span>
+                    <h3 data-text="emptyTitle">ვერაფერი მოიძებნა</h3>
+                    <p data-text="emptyText">სცადე სხვა საძიებო სიტყვა ან კატეგორია.</p>
+                    <button class="btn btn-gold" id="resetFilters" data-text="reset">
+                        ფილტრების გასუფთავება
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CLOSING BANNER -->
+        <section class="destination-banner">
+            <div class="container">
+                <span class="section-label" data-text="bannerLabel">
+                    YOUR NEXT JOURNEY
+                </span>
+
+                <h2 data-text="bannerTitle">
+                    საქართველო გელოდება.
+                </h2>
+
+                <p data-text="bannerText">
+                    დაგეგმე შენი დაუვიწყარი მოგზაურობა დღესვე.
+                </p>
+
+                <a href="planner.html" class="btn btn-gold" data-text="bannerButton">
+                    დაგეგმე მოგზაურობა ↗
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- DETAILS MODAL -->
+    <div class="destination-modal" id="destinationModal" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+            <img id="modalImage" src="" alt="">
+            <div class="modal-info">
+                <span class="section-label" id="modalRegion"></span>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+                <button class="btn btn-gold" id="modalFavorite">
+                    ♡ Add to Favorites
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✦</span>
+                DISCOVER<span>GEORGIA</span>
+            </a>
+
+            <p data-text="footerText">
+                აღმოაჩინე საქართველო. შეიგრძენი მისი სილამაზე.
+            </p>
+
+            <div class="footer-bottom">
+                <span>© 2026 Discover Georgia</span>
+                <span>Made with love 🇬🇪</span>
+            </div>
+        </div>
+    </footer>
+<script src="js/language.js"></script>
+</body>
+</html>
+    

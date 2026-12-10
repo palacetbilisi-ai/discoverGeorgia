@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plan your perfect journey through Georgia with Discover Georgia.">
+    <title>Trip Planner | Discover Georgia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="main-header">
+    <a href="index.html" class="main-logo">
+        DISCOVER<span>GEORGIA</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">მთავარი</a>
+        <a href="destinations.html">ადგილები</a>
+        <a href="culture.html">კულტურა</a>
+        <a href="explore.html">აღმოაჩინე</a>
+        <a href="hidden-gems.html">Hidden Gems</a>
+        <a href="planner.html">დაგეგმე</a>
+        <a href="quiz.html">ქვიზი</a>
+        <a href="favorites.html">რჩეულები</a>
+        <a href="about.html">ჩვენს შესახებ</a>
+        <a href="contact.html">კონტაქტი</a>
+    </nav>
+
+    <div class="language-switch">
+        <button class="language-button" data-language="ka">
+            KA
+        </button>
+
+        <button class="language-button" data-language="en">
+            EN
+        </button>
+    </div>
+
+</header>
+
+
+
+<!-- HERO -->
+<section class="planner-hero">
+    <div class="planner-hero-overlay"></div>
+
+    <div class="container planner-hero-content">
+
+        <span class="eyebrow" data-text="eyebrow">
+            ✦ YOUR JOURNEY STARTS HERE
+        </span>
+
+        <h1 data-text="heroTitle">
+            შენი მოგზაურობა.<br>
+            <span>შენი საქართველო.</span>
+        </h1>
+
+        <p data-text="heroDescription">
+            შექმენი შენი იდეალური მარშრუტი და აღმოაჩინე საქართველოს
+            განსაკუთრებული ადგილები.
+        </p>
+
+        <a href="#tripBuilder" class="btn btn-gold" data-text="startButton">
+            შექმენი შენი მარშრუტი ↓
+        </a>
+
+    </div>
+</section>
+
+
+<!-- INTRO STATS -->
+<section class="planner-stats">
+    <div class="container planner-stats-grid">
+
+        <div>
+            <strong>12+</strong>
+            <span data-text="stat1">უნიკალური მიმართულება</span>
+        </div>
+
+        <div>
+            <strong>1–7</strong>
+            <span data-text="stat2">სამოგზაურო დღე</span>
+        </div>
+
+        <div>
+            <strong>100%</strong>
+            <span data-text="stat3">შენი არჩევანი</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TRIP BUILDER -->
+<section class="section-padding planner-builder" id="tripBuilder">
+
+    <div class="container">
+
+        <div class="planner-heading">
+            <span class="eyebrow" data-text="sectionLabel">DESIGN YOUR JOURNEY</span>
+
+            <h2 data-text="sectionTitle">
+                დაგეგმე შენი <span>თავგადასავალი.</span>
+            </h2>
+
+            <p data-text="sectionDescription">
+                შეავსე რამდენიმე დეტალი და შექმენი შენი პირადი მოგზაურობის გეგმა.
+            </p>
+        </div>
+
+
+        <div class="planner-layout">
+
+            <!-- FORM -->
+            <div class="planner-form">
+
+                <div class="planner-step">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h3 data-text="regionTitle">აირჩიე რეგიონი</h3>
+                        <p data-text="regionDescription">სად გინდა მოგზაურობა?</p>
+                    </div>
+                </div>
+
+                <div class="region-grid">
+
+                    <button type="button" class="region-option active" data-region="kazbegi">
+                        <span>🏔️</span>
+                        <strong data-text="kazbegi">ყაზბეგი</strong>
+                    </button>
+
+                    <button type="button" class="region-option" data-region="svaneti">
+                        <span>⛰️</span>
+                        <strong data-text="svaneti">სვანეთი</strong>
+                    </button>
+
+                    <button type="button" class="region-option" data-region="kakheti">
+                        <span>🍇</span>
+                        <strong data-text="kakheti">კახეთი</strong>
+                    </button>
+
+                    <button type="button" class="region-option" data-region="adjara">
+                        <span>🌊</span>
+                        <strong data-text="adjara">აჭარა</strong>
+                    </button>
+
+                    <button type="button" class="region-option" data-region="imereti">
+                        <span>🌿</span>
+                        <strong data-text="imereti">იმერეთი</strong>
+                    </button>
+
+                    <button type="button" class="region-option" data-region="tbilisi">
+                        <span>🏛️</span>
+                        <strong data-text="tbilisi">თბილისი</strong>
+                    </button>
+
+                </div>
+
+
+                <div class="planner-divider"></div>
+
+
+                <!-- DAYS -->
+                <div class="planner-step">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h3 data-text="daysTitle">რამდენი დღე?</h3>
+                        <p data-text="daysDescription">აირჩიე მოგზაურობის ხანგრძლივობა.</p>
+                    </div>
+                </div>
+
+                <div class="days-selector">
+
+                    <button type="button" class="day-option active" data-days="1">1</button>
+                    <button type="button" class="day-option" data-days="2">2</button>
+                    <button type="button" class="day-option" data-days="3">3</button>
+                    <button type="button" class="day-option" data-days="4">4</button>
+                    <button type="button" class="day-option" data-days="5">5</button>
+                    <button type="button" class="day-option" data-days="7">7</button>
+
+                </div>
+
+
+                <div class="planner-divider"></div>
+
+
+                <!-- INTERESTS -->
+                <div class="planner-step">
+                    <span class="step-number">03</span>
+                    <div>
+                        <h3 data-text="interestsTitle">რა გაინტერესებს?</h3>
+                        <p data-text="interestsDescription">შეგიძლია რამდენიმე არჩევანი გააკეთო.</p>
+                    </div>
+                </div>
+
+                <div class="interest-grid">
+
+                    <label class="interest-option">
+                        <input type="checkbox" value="nature" checked>
+                        <span>🌲</span>
+                        <strong data-text="nature">ბუნება</strong>
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" value="culture">
+                        <span>🏛️</span>
+                        <strong data-text="cultureInterest">კულტურა</strong>
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" value="adventure">
+                        <span>🧗</span>
+                        <strong data-text="adventure">თავგადასავალი</strong>
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" value="food">
+                        <span>🍽️</span>
+                        <strong data-text="food">გასტრონომია</strong>
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" value="history">
+                        <span>🏰</span>
+                        <strong data-text="history">ისტორია</strong>
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" value="relax">
+                        <span>🌅</span>
+                        <strong data-text="relax">დასვენება</strong>
+                    </label>
+
+                </div>
+
+
+                <button type="button" class="btn btn-gold planner-generate" id="generateTrip">
+                    <span data-text="generateButton">შექმენი ჩემი მოგზაურობა</span>
+                    <span>↗</span>
+                </button>
+
+                <p class="planner-error" id="plannerError" role="alert" hidden></p>
+
+            </div>
+
+
+            <!-- PREVIEW -->
+            <aside class="planner-preview">
+
+                <div class="preview-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"
+                        alt="Caucasus mountains"
+                        id="previewImage"
+                    >
+                    <span class="preview-tag" data-text="previewTag">YOUR NEXT JOURNEY</span>
+                </div>
+
+                <div class="preview-content">
+
+                    <span class="eyebrow" data-text="previewLabel">TRIP OVERVIEW</span>
+
+                    <h3 id="previewRegion">ყაზბეგი</h3>
+
+                    <div class="preview-detail">
+                        <span>📅</span>
+                        <span id="previewDays">1 დღე</span>
+                    </div>
+
+                    <div class="preview-detail">
+                        <span>📍</span>
+                        <span data-text="previewCountry">საქართველო</span>
+                    </div>
+
+                    <div class="preview-detail">
+                        <span>✦</span>
+                        <span id="previewInterests">ბუნება</span>
+                    </div>
+
+                    <div class="preview-note">
+                        <p data-text="previewNote">
+                            შენი მოგზაურობა შენს ინტერესებზეა მორგებული.
+                        </p>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GENERATED ITINERARY -->
+<section class="section-padding generated-section" id="generatedSection" hidden>
+
+    <div class="container">
+
+        <div class="planner-heading">
+            <span class="eyebrow" data-text="resultLabel">YOUR PERSONAL ITINERARY</span>
+            <h2 data-text="resultTitle">შენი <span>მარშრუტი მზადაა.</span></h2>
+            <p data-text="resultDescription">აი, როგორ შეგიძლია გაატარო შენი მოგზაურობის დღეები.</p>
+        </div>
+
+        <div class="itinerary-list" id="itineraryList"></div>
+
+        <div class="itinerary-actions">
+            <button class="btn btn-gold" id="saveTrip">
+                <span data-text="saveButton">შეინახე მოგზაურობა</span> ♡
+            </button>
+
+            <button class="btn btn-outline" id="printTrip">
+                <span data-text="printButton">ბეჭდვა / PDF</span> ↗
+            </button>
+        </div>
+
+        <p class="save-message" id="saveMessage" role="status"></p>
+
+    </div>
+
+</section>
+
+
+<!-- BANNER -->
+<section class="planner-banner">
+
+    <div class="container planner-banner-content">
+
+        <span class="eyebrow" data-text="bannerLabel">DISCOVER GEORGIA</span>
+
+        <h2 data-text="bannerTitle">
+            საქართველო გელოდება.
+        </h2>
+
+        <p data-text="bannerText">
+            აღმოაჩინე ახალი ადგილები და შექმენი დაუვიწყარი მოგონებები.
+        </p>
+
+        <a href="destinations.html" class="btn btn-gold" data-text="bannerButton">
+            აღმოაჩინე ადგილები ↗
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <div>
+            <a href="index.html" class="logo">
+                <span class="logo-star">✦</span>
+                DISCOVER<span>GEORGIA</span>
+            </a>
+
+            <p data-text="footerText">
+                აღმოაჩინე საქართველო. შეიგრძენი მისი სილამაზე.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="destinations.html">Destinations</a>
+            <a href="explore.html">Explore</a>
+            <a href="planner.html">Trip Planner</a>
+            <a href="about.html">About Us</a>
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        © 2026 Discover Georgia. All rights reserved.
+    </div>
+
+</footer>
+
+
+<script src="js/planner.js"></script>
+<script src="js/language.js"></script>
+</body>
+</html>
